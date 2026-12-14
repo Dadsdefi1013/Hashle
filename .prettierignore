@@ -1,0 +1,7 @@
+.next
+node_modules
+package-lock.json
+contracts/lib
+contracts/out
+contracts/cache
+next-env.d.ts
