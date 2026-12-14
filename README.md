@@ -2,7 +2,7 @@
 
 A daily five-letter crypto word game on Base. Guess the word in six tries, build your streak, and claim soulbound badge NFTs. Built by DADS DeFi Space.
 
-> Status: **Phase 0: project setup.** See [`HASHLE_BUILD.md`](./HASHLE_BUILD.md) for the full build plan.
+> Status: **Phase 1: core game (practice mode, offline).** See [`HASHLE_BUILD.md`](./HASHLE_BUILD.md) for the full build plan.
 
 ## Run it locally
 
