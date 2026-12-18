@@ -2,7 +2,7 @@
 
 A daily five-letter crypto word game on Base. Guess the word in six tries, build your streak, and claim soulbound badge NFTs. Built by DADS DeFi Space.
 
-> Status: **Phase 1: core game (practice mode, offline).** See [`HASHLE_BUILD.md`](./HASHLE_BUILD.md) for the full build plan.
+> Status: **Phase 2: daily word, checked on the server.** See [`HASHLE_BUILD.md`](./HASHLE_BUILD.md) for the full build plan.
 
 ## Run it locally
 
@@ -11,10 +11,12 @@ A daily five-letter crypto word game on Base. Guess the word in six tries, build
    ```bash
    npm install
    ```
-3. Copy the env template (values get filled in later phases):
+3. Copy the env template and set a secret salt (decides the daily word order):
    ```bash
    cp .env.example .env.local
+   openssl rand -hex 32   # paste the result after ANSWER_SALT= in .env.local
    ```
+   `npm run dev` works without a salt (uses a dev one). `npm start` / Vercel **require** it.
 4. Start the dev server:
    ```bash
    npm run dev
@@ -38,6 +40,7 @@ A daily five-letter crypto word game on Base. Guess the word in six tries, build
 app/          Next.js pages and API routes
 components/   UI pieces (board, keyboard, modals)
 lib/          Game logic (scoring, day number, streaks)
+              lib/answer.ts, lib/words/answers.ts, lib/guess-service.ts are server-only
 contracts/    Foundry project for the badge NFT (Phase 6)
 tests/        Unit tests
 ```

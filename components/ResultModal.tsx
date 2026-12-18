@@ -1,28 +1,34 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Countdown } from "./Countdown";
 import type { GameStatus } from "@/lib/game";
 import { MAX_GUESSES } from "@/lib/constants";
 
 interface ResultModalProps {
   status: Exclude<GameStatus, "playing">;
-  answer: string;
+  day: number;
+  answer: string | null;
   guessCount: number;
-  onPlayAgain: () => void;
+  nextAt: number;
   onClose: () => void;
+  /** Only passed in development, to replay today's puzzle while testing. */
+  onDevReset?: () => void;
 }
 
 export function ResultModal({
   status,
+  day,
   answer,
   guessCount,
-  onPlayAgain,
+  nextAt,
   onClose,
+  onDevReset,
 }: ResultModalProps) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    buttonRef.current?.focus();
+    closeRef.current?.focus();
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
@@ -45,6 +51,7 @@ export function ResultModal({
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           className="absolute top-3 right-3 rounded p-1 text-neutral-400 hover:text-white"
@@ -52,26 +59,39 @@ export function ResultModal({
         >
           ✕
         </button>
-        <h2 id="result-title" className="text-2xl font-bold">
+        <p className="text-xs font-semibold tracking-widest text-neutral-500 uppercase">
+          Hashle #{day}
+        </p>
+        <h2 id="result-title" className="mt-1 text-2xl font-bold">
           {won ? "You got it! 🎉" : "So close"}
         </h2>
         <p className="mt-3 text-neutral-300">
           {won
             ? `Solved in ${guessCount}/${MAX_GUESSES} guesses.`
-            : "Out of guesses. The word was:"}
+            : "Out of guesses. Today's word was:"}
         </p>
-        {!won && <p className="mt-2 text-3xl font-bold tracking-widest">{answer}</p>}
-        <p className="mt-4 text-xs text-neutral-500">
-          Practice mode: the real daily word arrives in Phase 2.
-        </p>
-        <button
-          ref={buttonRef}
-          type="button"
-          onClick={onPlayAgain}
-          className="mt-5 w-full rounded-full bg-tile-correct px-4 py-3 font-bold text-white hover:brightness-110"
-        >
-          Practice again
-        </button>
+        {!won && answer && (
+          <p className="mt-2 text-3xl font-bold tracking-widest">{answer}</p>
+        )}
+
+        <div className="mt-6 border-t border-white/10 pt-5">
+          <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">
+            Next Hashle in
+          </p>
+          <div className="mt-1">
+            <Countdown nextAt={nextAt} />
+          </div>
+        </div>
+
+        {onDevReset && (
+          <button
+            type="button"
+            onClick={onDevReset}
+            className="mt-5 text-xs text-neutral-500 underline"
+          >
+            Dev only: reset today&apos;s game
+          </button>
+        )}
       </div>
     </div>
   );

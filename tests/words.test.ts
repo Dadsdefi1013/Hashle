@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { allowedWordCount, isAllowedWord } from "@/lib/words";
-import { PRACTICE_WORDS } from "@/lib/practice-words";
 
 describe("allowed word list", () => {
   it("accepts real five-letter words in any case", () => {
@@ -19,8 +18,7 @@ describe("allowed word list", () => {
     expect(isAllowedWord("BL0CK")).toBe(false);
   });
 
-  it("includes every practice word and crypto extras", () => {
-    for (const w of PRACTICE_WORDS) expect(isAllowedWord(w)).toBe(true);
+  it("includes crypto extras", () => {
     expect(isAllowedWord("DEGEN")).toBe(true);
   });
 
